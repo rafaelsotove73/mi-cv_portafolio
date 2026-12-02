@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title description">
+  <title id="title">Flujo entre Verónica Mark-3 y ATHENA Management Suite</title>
+  <desc id="description">Verónica recoge información y brinda asistencia en equipos Windows. La información puede sincronizarse cuando está configurado para que ATHENA la organice en una consola web.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#244b42" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" rx="18" fill="#e8ede5"/>
+  <rect x="34" y="68" width="344" height="282" rx="14" fill="#fffdf8" stroke="#cbd6cc"/>
+  <rect x="582" y="68" width="344" height="282" rx="14" fill="#fffdf8" stroke="#cbd6cc"/>
+
+  <g fill="none" stroke="#244b42" stroke-width="2">
+    <rect x="68" y="108" width="46" height="35" rx="4"/>
+    <path d="M79 151h24m-12-8v8"/>
+    <rect x="618" y="108" width="46" height="35" rx="4"/>
+    <path d="M624 118h34M624 126h22M624 134h27"/>
+  </g>
+
+  <g font-family="DM Sans, Arial, sans-serif" fill="#59665f">
+    <text x="128" y="124" font-size="12" font-weight="700" letter-spacing="1.3">AGENTE DE ESCRITORIO</text>
+    <text x="678" y="124" font-size="12" font-weight="700" letter-spacing="1.3">CONSOLA WEB</text>
+  </g>
+
+  <g font-family="DM Serif Display, Georgia, serif" fill="#1d302b">
+    <text x="68" y="207" font-size="31">Verónica Mark-3</text>
+    <text x="618" y="207" font-size="35">ATHENA</text>
+  </g>
+
+  <g font-family="DM Sans, Arial, sans-serif" fill="#59665f" font-size="15">
+    <text x="68" y="240">Inventario y asistencia local</text>
+    <text x="68" y="264">en equipos Windows</text>
+    <text x="618" y="240">Activos, asignaciones</text>
+    <text x="618" y="264">e historial centralizados</text>
+  </g>
+
+  <text x="480" y="171" text-anchor="middle" fill="#59665f" font-family="DM Sans, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1.1">
+    SINCRONIZACIÓN
+  </text>
+  <path d="M397 211h166" fill="none" stroke="#244b42" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="414" cy="211" r="4" fill="#a45f40"/>
+  <circle cx="438" cy="211" r="3" fill="#a45f40" opacity=".65"/>
+  <circle cx="458" cy="211" r="2" fill="#a45f40" opacity=".4"/>
+
+  <g font-family="DM Sans, Arial, sans-serif" fill="#59665f" font-size="12">
+    <text x="68" y="316">EJECUCIÓN LOCAL</text>
+    <text x="618" y="316">GESTIÓN CENTRAL</text>
+    <text x="480" y="316" text-anchor="middle">Solo al configurarse</text>
+  </g>
+</svg>

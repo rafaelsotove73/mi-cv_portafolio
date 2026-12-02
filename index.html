@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rafael Soto | Arquitecto de Soluciones Digitales</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
     <style>
         :root {
             --deep-navy: #0a1429;
-            --midnight-blue: #111b33;
+            -ght-blue: #111b33;
             --steel-blue: #1a243f;
             --platinum: #e8e8e8;
             --light-platinum: #f5f5f7;
@@ -32,7 +32,7 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: "DM Sans", sans-serif;
             background-color: var(--deep-navy);
             color: var(--platinum);
             line-height: 1.7;
@@ -564,7 +564,6 @@
             padding: 30px;
             background: rgba(26, 36, 63, 0.5);
             border-radius: 12px;
-            border-left: 4px solid var(--gold-accent);
             transition: var(--transition);
             position: relative;
         }
@@ -1240,130 +1239,1402 @@
                 gap: 15px;
             }
         }
+
+        @font-face {
+            font-family: "DM Serif Display";
+            src: url("assets/fonts/DMSerifDisplay-Regular.ttf") format("truetype");
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/DMSans-Regular.ttf") format("truetype");
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/DMSans-Medium.ttf") format("truetype");
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/DMSans-Semibold.ttf") format("truetype");
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/DMSans-Bold.ttf") format("truetype");
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        :root {
+            --deep-navy: #f5f2eb;
+            --midnight-blue: #fffdf8;
+            --steel-blue: #e8ede5;
+            --platinum: #1d302b;
+            --light-platinum: #fffdf8;
+            --gold-accent: #a45f40;
+            --dark-gold: #814a35;
+            --electric-blue: #3e776c;
+            --slate-gray: #59665f;
+            --success-green: #3d7055;
+            --ink: #1d302b;
+            --paper: #f5f2eb;
+            --paper-deep: #ebe7dd;
+            --forest: #244b42;
+            --transition: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.65;
+            caret-color: var(--gold-accent);
+        }
+
+        ::selection {
+            background: #d7e5dc;
+            color: var(--ink);
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--electric-blue);
+            outline-offset: 4px;
+        }
+
+        h1, h2, h3, h4, h5 {
+            color: var(--ink);
+            font-family: "DM Serif Display", Georgia, serif;
+            font-weight: 400;
+            letter-spacing: -0.025em;
+        }
+
+        .container {
+            max-width: 1240px;
+            padding-inline: clamp(20px, 5vw, 72px);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            padding: 0.9rem 0;
+            background: rgba(245, 242, 235, 0.96);
+            border-bottom: 1px solid rgba(29, 48, 43, 0.12);
+            backdrop-filter: none;
+        }
+
+        .nav-container {
+            gap: 2rem;
+        }
+
+        .logo {
+            padding: 0;
+            color: var(--ink);
+            font-family: "DM Serif Display", Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        .logo::after {
+            display: none;
+        }
+
+        .logo span {
+            color: var(--gold-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.8rem, 2vw, 2rem);
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            color: var(--slate-gray);
+            font-size: 0.83rem;
+            font-weight: 600;
+            letter-spacing: 0.015em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-contact {
+            color: var(--forest);
+        }
+
+        .hero {
+            min-height: 0;
+            padding: clamp(4.5rem, 9vw, 8rem) 0 clamp(4rem, 7vw, 6.5rem);
+            background:
+                radial-gradient(ellipse at 86% 20%, rgba(62, 119, 108, 0.1), transparent 34%),
+                var(--paper);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(380px, 0.9fr);
+            align-items: start;
+            column-gap: clamp(3rem, 7vw, 7rem);
+            row-gap: clamp(1.75rem, 4vw, 3rem);
+        }
+
+        .hero-copy {
+            max-width: 690px;
+        }
+
+        .hero-title {
+            grid-column: 1 / -1;
+            max-width: 26ch;
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(2.8rem, 5.3vw, 5.1rem);
+            font-weight: 400;
+            letter-spacing: -0.035em;
+            line-height: 1.02;
+            background: none;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .hero-role {
+            margin: 0 0 0.85rem;
+            color: var(--forest);
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .hero-description {
+            max-width: 58ch;
+            margin: 0;
+            color: #485851;
+            font-size: 1.05rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-top: 1.8rem;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.15rem;
+            border: 1px solid var(--forest);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background var(--transition), color var(--transition), transform var(--transition);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-primary {
+            background: var(--forest);
+            color: var(--light-platinum);
+        }
+
+        .button-primary:hover {
+            background: #183a32;
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: var(--forest);
+        }
+
+        .button-secondary:hover {
+            background: #e4ebe3;
+        }
+
+        .proof-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            margin-top: 2.3rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid rgba(29, 48, 43, 0.16);
+            color: #485851;
+            font-size: 0.83rem;
+        }
+
+        .proof-strip span + span::before {
+            content: "·";
+            margin-right: 1.25rem;
+            color: var(--gold-accent);
+        }
+
+        .proof-strip strong {
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .process-map {
+            padding: clamp(1.5rem, 3vw, 2.4rem);
+            border: 1px solid rgba(29, 48, 43, 0.13);
+            border-radius: 16px;
+            background: var(--midnight-blue);
+            box-shadow: 0 18px 50px rgba(29, 48, 43, 0.08);
+        }
+
+        .map-caption {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 2.5rem;
+            color: var(--slate-gray);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            line-height: 1.4;
+            text-transform: uppercase;
+        }
+
+        .map-indicator {
+            width: 9px;
+            height: 9px;
+            flex: 0 0 9px;
+            border-radius: 50%;
+            background: var(--gold-accent);
+        }
+
+        .map-flow {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            align-items: start;
+            gap: 0.35rem;
+        }
+
+        .map-flow::before {
+            position: absolute;
+            top: 24px;
+            left: 12%;
+            right: 12%;
+            height: 1px;
+            background: #bdcfc2;
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left center;
+            animation: draw-process 850ms cubic-bezier(0.16, 1, 0.3, 1) 150ms forwards;
+        }
+
+        .map-step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--ink);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .map-mark {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            border: 1px solid #c8d7cb;
+            border-radius: 50%;
+            background: var(--midnight-blue);
+            color: var(--forest);
+            font-size: 1rem;
+        }
+
+        .map-step:last-child .map-mark {
+            border-color: var(--gold-accent);
+            background: var(--gold-accent);
+            color: #fffdf8;
+        }
+
+        .map-note {
+            margin: 2.1rem 0 0;
+            padding-top: 1.1rem;
+            border-top: 1px solid rgba(29, 48, 43, 0.12);
+            color: var(--slate-gray);
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        @keyframes draw-process {
+            to { transform: scaleX(1); }
+        }
+
+        .section {
+            padding: clamp(4.5rem, 8vw, 7rem) 0;
+        }
+
+        .section-title {
+            max-width: 20ch;
+            margin-bottom: clamp(2rem, 4vw, 3.5rem);
+            color: var(--ink);
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            line-height: 1.08;
+        }
+
+        .section-title::after {
+            display: none;
+        }
+
+        .accent {
+            color: var(--gold-accent);
+        }
+
+        .approach-section {
+            background: var(--paper-deep);
+        }
+
+        .approach-section .section-title {
+            max-width: none;
+        }
+
+        .approach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(1.5rem, 4vw, 3.75rem);
+        }
+
+        .approach-item {
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(29, 48, 43, 0.22);
+        }
+
+        .approach-item h3 {
+            margin: 0 0 0.85rem;
+            font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+            line-height: 1.15;
+        }
+
+        .approach-item p {
+            margin: 0;
+            color: #485851;
+            font-size: 0.94rem;
+            line-height: 1.7;
+        }
+
+        .ai-section {
+            background: var(--paper);
+        }
+
+        .ai-intro {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: start;
+            gap: clamp(0.75rem, 1.6vw, 1.25rem);
+            margin-bottom: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        .ai-intro .section-title {
+            max-width: none;
+            margin: 0;
+        }
+
+        .ai-intro-copy {
+            max-width: 64ch;
+            margin: 0;
+            color: #485851;
+            font-size: 1.03rem;
+        }
+
+        .ai-levels {
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid rgba(29, 48, 43, 0.2);
+            list-style: none;
+        }
+
+        .ai-level {
+            display: grid;
+            grid-template-columns: minmax(120px, 0.55fr) minmax(220px, 0.9fr) minmax(260px, 1.15fr);
+            align-items: start;
+            gap: clamp(1rem, 3vw, 2.5rem);
+            padding: clamp(1.4rem, 3vw, 2rem) 0;
+            border-bottom: 1px solid rgba(29, 48, 43, 0.2);
+        }
+
+        .ai-level-label {
+            padding-top: 0.45rem;
+            color: var(--forest);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.045em;
+            text-transform: uppercase;
+        }
+
+        .ai-level h3 {
+            margin: 0;
+            font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+            line-height: 1.15;
+        }
+
+        .ai-level-summary {
+            margin: 0;
+            color: #485851;
+            font-size: 0.94rem;
+        }
+
+        .ai-level details {
+            grid-column: 2 / -1;
+            margin-top: -0.5rem;
+        }
+
+        .ai-level summary {
+            width: fit-content;
+            color: var(--forest);
+            cursor: pointer;
+            font-size: 0.87rem;
+            font-weight: 700;
+            text-underline-offset: 0.22em;
+        }
+
+        .ai-level summary:hover {
+            color: var(--dark-gold);
+        }
+
+        .ai-level details[open] summary {
+            margin-bottom: 0.7rem;
+        }
+
+        .ai-level details p {
+            max-width: 76ch;
+            margin: 0;
+            color: #485851;
+            font-size: 0.88rem;
+        }
+
+        .ai-judgment {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-top: clamp(2rem, 4vw, 3.5rem);
+            padding: clamp(1.3rem, 3vw, 2rem);
+            background: var(--forest);
+            color: #fffdf8;
+        }
+
+        .ai-judgment strong {
+            max-width: 30ch;
+            color: #fffdf8;
+            font-family: "DM Serif Display", Georgia, serif;
+            font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+            font-weight: 400;
+            line-height: 1.15;
+        }
+
+        .ai-judgment span {
+            max-width: 34ch;
+            color: #e0e8df;
+            font-size: 0.9rem;
+        }
+
+        .ai-case {
+            margin-top: clamp(4rem, 8vw, 6rem);
+            padding-top: clamp(1.5rem, 3vw, 2.25rem);
+            border-top: 1px solid rgba(29, 48, 43, 0.2);
+        }
+
+        .ai-case-heading {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.75fr);
+            align-items: end;
+            gap: clamp(1rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+        }
+
+        .ai-case-heading h3 {
+            margin: 0;
+            font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+        }
+
+        .ai-case-heading p {
+            max-width: 48ch;
+            margin: 0;
+            color: #485851;
+            font-size: 0.94rem;
+        }
+
+        .ai-product-flow {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(1rem, 4vw, 3rem);
+            padding: clamp(1.25rem, 3vw, 2rem) 0;
+            border-top: 1px solid rgba(29, 48, 43, 0.14);
+            border-bottom: 1px solid rgba(29, 48, 43, 0.14);
+        }
+
+        .ai-product-node span {
+            display: block;
+            margin-bottom: 0.55rem;
+            color: var(--forest);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .ai-product-node h4 {
+            margin: 0 0 0.45rem;
+            font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+        }
+
+        .ai-product-node p {
+            max-width: 46ch;
+            margin: 0;
+            color: #485851;
+            font-size: 0.9rem;
+        }
+
+        .ai-flow-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--gold-accent);
+        }
+
+        .ai-flow-link i {
+            font-size: 1.1rem;
+        }
+
+        .ai-flow-link span {
+            color: var(--slate-gray);
+            font-size: 0.74rem;
+            text-align: center;
+        }
+
+        .ai-case-proof {
+            max-width: 74ch;
+            margin: 1.4rem 0 0;
+            color: var(--forest);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        #proyectos {
+            background: var(--paper);
+        }
+
+        #proyectos > .container::before {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 4px;
+            margin-bottom: clamp(1.5rem, 3vw, 2rem);
+            background:
+                linear-gradient(90deg, var(--electric-blue), var(--gold-accent)) left center / clamp(6rem, 12vw, 9rem) 4px no-repeat,
+                linear-gradient(90deg, rgba(29, 48, 43, 0.2), rgba(29, 48, 43, 0.2)) left center / 100% 2px no-repeat;
+        }
+
+        #proyectos > .container > .pillar-description {
+            max-width: 65ch;
+            margin: -1.5rem 0 2.5rem !important;
+            color: #485851;
+        }
+
+        .project-filters {
+            justify-content: flex-start;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.55rem 0.9rem;
+            border: 1px solid rgba(29, 48, 43, 0.2);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--slate-gray);
+            font-family: "DM Sans", sans-serif;
+            font-size: 0.8rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--forest);
+            background: var(--forest);
+            color: #fffdf8;
+        }
+
+        .projects-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.25rem;
+            margin-top: 0;
+        }
+
+        .project-card,
+        .featured-project {
+            border: 1px solid rgba(29, 48, 43, 0.14);
+            border-radius: 14px;
+            background: var(--midnight-blue);
+            box-shadow: 0 8px 26px rgba(29, 48, 43, 0.045);
+        }
+
+        .project-card::before {
+            display: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(62, 119, 108, 0.45);
+            box-shadow: 0 16px 34px rgba(29, 48, 43, 0.1);
+        }
+
+        .featured-project {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            grid-column: 1 / -1;
+            background: var(--midnight-blue);
+        }
+
+        .project-image {
+            min-height: 220px;
+            height: 220px;
+            background: #e6ebe4;
+        }
+
+        .project-image img {
+            object-fit: contain;
+            transition: transform var(--transition);
+        }
+
+        .featured-project .project-image {
+            min-height: 320px;
+            height: 100%;
+        }
+
+        .project-content {
+            padding: clamp(1.25rem, 3vw, 2rem);
+        }
+
+        .project-year {
+            color: var(--gold-accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .project-category {
+            color: var(--forest);
+            font-family: "DM Sans", sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+        }
+
+        .project-title {
+            margin: 0 0 0.75rem;
+            color: var(--ink);
+            font-size: 1.6rem;
+            line-height: 1.15;
+        }
+
+        .project-description {
+            color: #485851;
+        }
+
+        .tech-tag,
+        .tech-stack-item {
+            border: 1px solid rgba(62, 119, 108, 0.2);
+            border-radius: 6px;
+            background: #edf2eb;
+            color: #315e53;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .tech-tag:hover {
+            background: #e0ebe0;
+        }
+
+        .featured-badge {
+            top: 1rem;
+            right: 1rem;
+            border-radius: 6px;
+            background: var(--forest);
+            color: #fffdf8;
+            font-family: "DM Sans", sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
+        }
+
+        @media (min-width: 641px) {
+            .featured-project .project-content {
+                padding-top: 4rem;
+            }
+        }
+
+        .project-details {
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 8px;
+            background: #f3f1ea;
+        }
+
+        .project-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+            font-size: 0.86rem;
+        }
+
+        .detail-label {
+            color: var(--slate-gray);
+        }
+
+        .detail-value {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .project-links {
+            gap: 0.65rem;
+        }
+
+        .project-link {
+            border: 1px solid rgba(29, 48, 43, 0.16);
+            border-radius: 7px;
+            background: transparent;
+            color: var(--forest);
+        }
+
+        .project-link:hover {
+            background: var(--forest);
+            color: #fffdf8;
+        }
+
+        #experiencia {
+            background: var(--paper-deep);
+        }
+
+        .experience-section {
+            margin-top: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .experience-section::before {
+            display: none;
+        }
+
+        .experience-timeline {
+            max-width: none;
+        }
+
+        .experience-item {
+            margin: 0;
+            padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+            border: 0;
+            border-top: 1px solid rgba(29, 48, 43, 0.2);
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .experience-item:hover {
+            background: transparent;
+            transform: none;
+        }
+
+        .experience-company {
+            color: var(--forest);
+        }
+
+        .experience-company i {
+            color: var(--gold-accent);
+        }
+
+        .experience-position {
+            margin: 0.15rem 0 0.7rem;
+            color: var(--ink);
+            font-size: 1.65rem;
+            background: none;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .experience-period {
+            border-radius: 6px;
+            background: #e0e8df;
+            color: var(--forest);
+            font-family: "DM Sans", sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .experience-description,
+        .experience-highlights li {
+            color: #485851;
+        }
+
+        .experience-highlights li::before {
+            color: var(--gold-accent);
+        }
+
+        .impact-metrics {
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            padding: 1rem 0;
+            border: 0;
+            border-top: 1px solid rgba(29, 48, 43, 0.12);
+            border-bottom: 1px solid rgba(29, 48, 43, 0.12);
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .metric-value {
+            color: var(--forest);
+            font-size: 1.45rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .metric-label {
+            color: var(--slate-gray);
+        }
+
+        footer {
+            padding: 4rem 0 2rem;
+            border: 0;
+            background: var(--forest);
+            color: #f5f2eb;
+        }
+
+        footer h3,
+        .footer-logo {
+            color: #fffdf8 !important;
+        }
+
+        .footer-text,
+        .footer-link,
+        .social-link,
+        .copyright {
+            color: #e0e8df;
+        }
+
+        .footer-link:hover,
+        .social-link:hover {
+            color: #f0c39b;
+        }
+
+        .footer-bottom {
+            border-color: rgba(255, 253, 248, 0.22);
+        }
+
+        .nav-link,
+        .filter-btn,
+        .button,
+        .project-link,
+        .footer-link,
+        .social-link {
+            transition-duration: 180ms;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .hero-copy {
+                max-width: 760px;
+            }
+
+            .process-map {
+                max-width: 680px;
+            }
+
+            .approach-grid {
+                grid-template-columns: 1fr;
+                gap: 1.75rem;
+            }
+
+            .approach-item {
+                display: grid;
+                grid-template-columns: minmax(180px, 0.65fr) 1fr;
+                gap: 1rem 2rem;
+            }
+
+            .approach-item h3 {
+                margin: 0;
+            }
+
+            .ai-intro,
+            .ai-case-heading {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .ai-level {
+                grid-template-columns: 110px minmax(0, 1fr);
+            }
+
+            .ai-level-summary {
+                grid-column: 2;
+            }
+
+            .ai-level details {
+                grid-column: 2;
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 0.75rem 0;
+            }
+
+            .nav-container {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.65rem;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.4rem;
+            }
+
+            .nav-link {
+                font-size: 0.68rem;
+            }
+
+            .hero {
+                padding-top: 3.3rem;
+            }
+
+            .hero-title {
+                max-width: 18ch;
+                font-size: clamp(2.55rem, 11vw, 4rem);
+            }
+
+            .hero-description {
+                font-size: 0.98rem;
+            }
+
+            .proof-strip {
+                gap: 0.35rem 0.7rem;
+                font-size: 0.75rem;
+            }
+
+            .proof-strip span + span::before {
+                margin-right: 0.7rem;
+            }
+
+            .process-map {
+                padding: 1.35rem;
+            }
+
+            .map-caption {
+                margin-bottom: 1.4rem;
+            }
+
+            .map-flow {
+                grid-template-columns: 1fr;
+                gap: 1.1rem;
+                justify-items: start;
+            }
+
+            .map-flow::before {
+                top: 24px;
+                bottom: 24px;
+                left: 23px;
+                right: auto;
+                width: 1px;
+                height: auto;
+                transform: scaleY(0);
+                transform-origin: top center;
+                animation-name: draw-process-vertical;
+            }
+
+            .map-step {
+                flex-direction: row;
+                gap: 0.8rem;
+                text-align: left;
+            }
+
+            .map-mark {
+                width: 46px;
+                height: 46px;
+                flex: 0 0 46px;
+            }
+
+            .map-note {
+                margin-top: 1.5rem;
+            }
+
+            .approach-item {
+                grid-template-columns: 1fr;
+                gap: 0.65rem;
+            }
+
+            .ai-level {
+                grid-template-columns: 1fr;
+                gap: 0.55rem;
+            }
+
+            .ai-level-label,
+            .ai-level-summary,
+            .ai-level details {
+                grid-column: 1;
+            }
+
+            .ai-level details {
+                margin-top: 0.2rem;
+            }
+
+            .ai-judgment {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .ai-product-flow {
+                grid-template-columns: 1fr;
+                gap: 1.3rem;
+            }
+
+            .ai-flow-link {
+                width: fit-content;
+                margin-left: 0.15rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.2rem;
+            }
+
+            .ai-flow-link i {
+                transform: rotate(90deg);
+            }
+
+            .ai-flow-link span {
+                text-align: left;
+            }
+
+            .project-filters {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding: 0 0 0.6rem;
+                scrollbar-width: thin;
+            }
+
+            .filter-btn {
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-project {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-project .project-image {
+                min-height: 220px;
+                height: 240px;
+            }
+
+            .project-image {
+                height: 210px;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .impact-metrics {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @keyframes draw-process-vertical {
+            to { transform: scaleY(1); }
+        }
+
+        @media (max-width: 390px) {
+            .nav-links {
+                gap: 0.25rem;
+            }
+
+            .nav-link {
+                font-size: 0.62rem;
+            }
+
+            .hero-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--paper-deep);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            border: 2px solid var(--paper-deep);
+            border-radius: 10px;
+            background: #8ca399;
+        }
     </style>
 </head>
 <body>
-    <!-- Header -->
     <header>
         <div class="container">
             <nav class="nav-container">
-                <a href="#" class="logo mono">RS.</a>
-                <ul class="nav-links" style="display: flex; list-style: none; gap: 40px;">
-                    <li><a href="#inicio" class="nav-link active" style="color: var(--slate-gray); text-decoration: none; font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; transition: var(--transition);">Inicio</a></li>
-                    <li><a href="#proyectos" class="nav-link" style="color: var(--slate-gray); text-decoration: none; font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; transition: var(--transition);">Proyectos</a></li>
-                    <li><a href="#experiencia" class="nav-link" style="color: var(--slate-gray); text-decoration: none; font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; transition: var(--transition);">Experiencia</a></li>
-                    <li><a href="#contacto" class="nav-link" style="color: var(--slate-gray); text-decoration: none; font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; transition: var(--transition);">Contacto</a></li>
+                <a href="#inicio" class="logo">Rafael Soto<span>.</span></a>
+                <ul class="nav-links">
+                    <li><a href="#enfoque" class="nav-link">Enfoque</a></li>
+                    <li><a href="#ia-aplicada" class="nav-link">IA</a></li>
+                    <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                    <li><a href="#experiencia" class="nav-link">Trayectoria</a></li>
+                    <li><a href="#contacto" class="nav-link nav-contact">Contacto</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
     <section class="hero" id="inicio">
-        <div class="hero-bg"></div>
         <div class="container">
-            <div class="hero-content">
-                <p class="hero-subtitle mono">Arquitecto de Soluciones Digitales</p>
-                <h1 class="hero-title">
-                    Arquitectura de Sistemas: <br>El Arte de la Ingeniería de Alto Rendimiento
-                </h1>
-                
-                <!-- Carrusel de 3 Pilares -->
-                <div class="pillars-carousel-container">
-                    <div class="pillars-carousel" id="pillarsCarousel">
-                        <div class="pillar-slide">
-                            <div class="pillar">
-                                <div class="pillar-icon">
-                                    <i class="fas fa-tachometer-alt"></i>
-                                </div>
-                                <h3 class="pillar-title">Optimización Extrema</h3>
-                                <p class="pillar-description">
-                                    Concibo el diseño de software y la gestión de bases de datos como la ingeniería de un monoplaza de alta competición: cada componente debe estar optimizado para trabajar bajo presión extrema, donde la latencia es el enemigo y la precisión es la única métrica válida.
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <div class="pillar-slide">
-                            <div class="pillar">
-                                <div class="pillar-icon">
-                                    <i class="fas fa-cogs"></i>
-                                </div>
-                                <h3 class="pillar-title">Transformación de Procesos</h3>
-                                <p class="pillar-description">
-                                    A través de la automatización avanzada, transformo procesos manuales agotadores en máquinas de precisión que permiten a las organizaciones mantener la máxima velocidad de respuesta. La tecnología es el puente invisible entre complejidad técnica y toma de decisiones basada en la realidad.
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <div class="pillar-slide">
-                            <div class="pillar">
-                                <div class="pillar-icon">
-                                    <i class="fas fa-chart-line"></i>
-                                </div>
-                                <h3 class="pillar-title">25 Años de Evolución</h3>
-                                <p class="pillar-description">
-                                    Con más de 25 años de evolución constante, me especializo en convertir arquitecturas de datos masivas y complejas en flujos de información estratégica, transparente y en tiempo real. Mi enfoque combina capacidad analítica superior con dominio profundo del desarrollo de sistemas.
-                                </p>
-                            </div>
-                        </div>
+            <div class="hero-grid">
+                <h1 class="hero-title">La tecnología al servicio de las personas y de sus metas.</h1>
+                <div class="hero-copy">
+                    <p class="hero-role">Arquitecto de Soluciones Digitales</p>
+                    <p class="hero-description">
+                        Desarrollador senior especializado en crear soluciones tecnológicas
+                        que resuelven problemas empresariales complejos. Enfoque en calidad,
+                        escalabilidad y resultados medibles.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#proyectos" class="button button-primary">Explorar proyectos</a>
+                        <a href="#contacto" class="button button-secondary">Hablemos</a>
                     </div>
-                    
-                    <div class="carousel-controls">
-                        <button class="carousel-nav-btn" id="prevBtn" aria-label="Pilar anterior">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        
-                        <div class="carousel-indicators" id="carouselIndicators">
-                            <span class="carousel-indicator active" data-slide="0"></span>
-                            <span class="carousel-indicator" data-slide="1"></span>
-                            <span class="carousel-indicator" data-slide="2"></span>
-                        </div>
-                        
-                        <div class="carousel-counter">
-                            <span id="currentSlide">1</span> / <span id="totalSlides">3</span>
-                        </div>
-                        
-                        <button class="carousel-nav-btn" id="nextBtn" aria-label="Pilar siguiente">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
+                    <div class="proof-strip" aria-label="Resumen profesional">
+                        <span><strong>12</strong> proyectos clave</span>
+                        <span><strong>20+</strong> años de experiencia</span>
+                        <span><strong>40+</strong> tecnologías</span>
                     </div>
                 </div>
-                
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-number">11+</span>
-                        <span class="stat-label mono">Proyectos Clave</span>
+
+                <aside class="process-map" aria-label="La tecnología conecta personas, procesos y resultados">
+                    <div class="map-caption">
+                        <span class="map-indicator" aria-hidden="true"></span>
+                        Del trabajo cotidiano al resultado
                     </div>
-                    <div class="stat">
-                        <span class="stat-number">10+</span>
-                        <span class="stat-label mono">Años Experiencia</span>
+                    <div class="map-flow">
+                        <div class="map-step">
+                            <span class="map-mark"><i class="fas fa-user" aria-hidden="true"></i></span>
+                            <span>Personas</span>
+                        </div>
+                        <div class="map-step">
+                            <span class="map-mark"><i class="fas fa-diagram-project" aria-hidden="true"></i></span>
+                            <span>Procesos</span>
+                        </div>
+                        <div class="map-step">
+                            <span class="map-mark"><i class="fas fa-code" aria-hidden="true"></i></span>
+                            <span>Tecnología</span>
+                        </div>
+                        <div class="map-step">
+                            <span class="map-mark"><i class="fas fa-bullseye" aria-hidden="true"></i></span>
+                            <span>Resultados</span>
+                        </div>
                     </div>
-                    <div class="stat">
-                        <span class="stat-number">40+</span>
-                        <span class="stat-label mono">Tecnologías</span>
-                    </div>
-                </div>
+                    <p class="map-note">La tecnología como puente entre la complejidad y las decisiones basadas en la realidad.</p>
+                </aside>
             </div>
         </div>
     </section>
 
-    <!-- Sección de Proyectos -->
+    <section class="section approach-section" id="enfoque">
+        <div class="container">
+            <h2 class="section-title">Un enfoque que conecta precisión, procesos y experiencia.</h2>
+            <div class="approach-grid">
+                <article class="approach-item">
+                    <h3>Optimización Extrema</h3>
+                    <p>
+                        Concibo el diseño de software y la gestión de bases de datos como la ingeniería de un monoplaza de alta competición: cada componente debe estar optimizado para trabajar bajo presión extrema, donde la latencia es el enemigo y la precisión es la única métrica válida.
+                    </p>
+                </article>
+                <article class="approach-item">
+                    <h3>Transformación de Procesos</h3>
+                    <p>
+                        A través de la automatización avanzada, transformo procesos manuales agotadores en máquinas de precisión que permiten a las organizaciones mantener la máxima velocidad de respuesta. La tecnología es el puente invisible entre complejidad técnica y toma de decisiones basada en la realidad.
+                    </p>
+                </article>
+                <article class="approach-item">
+                    <h3>Más de 20 Años de Evolución</h3>
+                    <p>
+                        Con más de 20 años de evolución constante, me especializo en convertir arquitecturas de datos masivas y complejas en flujos de información estratégica, transparente y en tiempo real. Mi enfoque combina capacidad analítica superior con dominio profundo del desarrollo de sistemas.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section ai-section" id="ia-aplicada" aria-labelledby="ai-title">
+        <div class="container">
+            <div class="ai-intro">
+                <h2 class="section-title" id="ai-title">La IA amplifica mi capacidad. El criterio sigue siendo mío.</h2>
+                <p class="ai-intro-copy">
+                    La integro en mi trabajo como una herramienta de gran alcance: yo marco el propósito,
+                    conservo el criterio profesional y decido cómo aplicar cada resultado.
+                </p>
+            </div>
+
+            <ol class="ai-levels" aria-label="Tres niveles de inteligencia artificial aplicada al trabajo">
+                <li class="ai-level">
+                    <span class="ai-level-label">Nivel 1 · Nube</span>
+                    <h3>Agentes diseñados por mí</h3>
+                    <p class="ai-level-summary">
+                        Configuro agentes con el perfil de un profesional específico para que me asistan en el trabajo.
+                    </p>
+                    <details>
+                        <summary>Ver cómo los utilizo</summary>
+                        <p>
+                            Defino el rol y el contexto del agente para recibir apoyo especializado. La IA aporta una
+                            perspectiva útil; la valoración y la decisión final permanecen bajo mi responsabilidad.
+                        </p>
+                    </details>
+                </li>
+
+                <li class="ai-level">
+                    <span class="ai-level-label">Nivel 2 · Editor</span>
+                    <h3>IA integrada en VS Code</h3>
+                    <p class="ai-level-summary">
+                        Combino modelos locales, servicios externos y servidores MCP dentro de mi entorno de desarrollo.
+                    </p>
+                    <details>
+                        <summary>Ver herramientas y modelos</summary>
+                        <p>
+                            Continue con Ollama y LM Studio, además de modelos disponibles en NVIDIA Build como
+                            NVIDIA Nemotron y Google Gemma; Cline conectado a proveedores mediante 9router; y chat
+                            con Copilot y OpenAI. También integro servidores MCP en el editor. Algunos servicios
+                            tienen límites de uso o tokens.
+                        </p>
+                    </details>
+                </li>
+
+                <li class="ai-level">
+                    <span class="ai-level-label">Nivel 3 · Terminal</span>
+                    <h3>Agentes de código en consola</h3>
+                    <p class="ai-level-summary">
+                        Trabajo también desde terminal, con herramientas y modelos elegidos según el entorno.
+                    </p>
+                    <details>
+                        <summary>Ver herramientas y entorno</summary>
+                        <p>
+                            Claude Code conectado mediante 9router en WSL 2 sobre Windows 11; y Colibri con Ollama
+                            y un harness de código abierto en Windows 11.
+                        </p>
+                    </details>
+                </li>
+            </ol>
+
+            <div class="ai-judgment">
+                <strong>La herramienta amplía mi alcance; no sustituye mi responsabilidad.</strong>
+                <span>La tecnología trabaja conmigo. El propósito, el criterio y las decisiones siguen en manos humanas.</span>
+            </div>
+
+            <article class="ai-case" aria-labelledby="ai-case-title">
+                <div class="ai-case-heading">
+                    <h3 id="ai-case-title">Del método a una solución real: Verónica Mark-3 + ATHENA</h3>
+                    <p>
+                        Dos aplicaciones que trabajan juntas para apoyar la recolección y la gestión de información
+                        sobre los equipos de una organización.
+                    </p>
+                </div>
+
+                <div class="ai-product-flow" role="group" aria-label="Verónica Mark-3 recopila información y ATHENA la organiza y gestiona">
+                    <div class="ai-product-node">
+                        <span>Recolección en los equipos</span>
+                        <h4>Verónica Mark-3</h4>
+                        <p>Recopila información técnica desde los equipos y asiste al usuario durante el proceso.</p>
+                    </div>
+                    <div class="ai-flow-link" aria-hidden="true">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>información</span>
+                    </div>
+                    <div class="ai-product-node">
+                        <span>Organización y gestión</span>
+                        <h4>ATHENA Management Suite</h4>
+                        <p>Consolida la información para organizar y gestionar los activos tecnológicos.</p>
+                    </div>
+                </div>
+
+                <p class="ai-case-proof">
+                    En el desarrollo de esta solución apliqué los niveles 1 y 2: agentes propios en la nube y
+                    herramientas de IA integradas en VS Code, manteniendo mi criterio profesional en el proceso.
+                </p>
+            </article>
+        </div>
+    </section>
+
     <section class="section" id="proyectos">
         <div class="container">
-            <h2 class="section-title">Portafolio <span style="color: var(--gold-accent)">Completo</span></h2>
+            <h2 class="section-title">Portafolio <span class="accent">Completo</span></h2>
             <p class="pillar-description" style="margin-bottom: 40px; font-size: 1.1rem;">
                 Una colección completa de mis proyectos, desde sistemas empresariales complejos 
                 hasta herramientas de productividad y prácticas de desarrollo.
             </p>
             
             <div class="project-filters">
-                <button class="filter-btn active" data-filter="todos">Todos los Proyectos</button>
-                <button class="filter-btn" data-filter="enterprise">Sistemas Empresariales</button>
-                <button class="filter-btn" data-filter="database">Bases de Datos</button>
-                <button class="filter-btn" data-filter="automation">Automatización</button>
-                <button class="filter-btn" data-filter="web">Desarrollo Web</button>
-                <button class="filter-btn" data-filter="finance">Finanzas Cuantitativas</button>
-                <button class="filter-btn" data-filter="etl">ETL & Data Sync</button>
+                <button class="filter-btn active" data-filter="todos" aria-pressed="true">Todos los Proyectos</button>
+                <button class="filter-btn" data-filter="enterprise" aria-pressed="false">Sistemas Empresariales</button>
+                <button class="filter-btn" data-filter="database" aria-pressed="false">Bases de Datos</button>
+                <button class="filter-btn" data-filter="automation" aria-pressed="false">Automatización</button>
+                <button class="filter-btn" data-filter="web" aria-pressed="false">Desarrollo Web</button>
+                <button class="filter-btn" data-filter="finance" aria-pressed="false">Finanzas Cuantitativas</button>
+                <button class="filter-btn" data-filter="etl" aria-pressed="false">ETL & Data Sync</button>
             </div>
             
             <div class="projects-grid" id="projects-container"></div>
@@ -1373,7 +2644,7 @@
     <!-- Sección de Experiencia -->
     <section class="section" id="experiencia">
         <div class="container">
-            <h2 class="section-title">Experiencia <span style="color: var(--gold-accent)">Profesional</span></h2>
+            <h2 class="section-title">Experiencia <span class="accent">Profesional</span></h2>
             
             <div class="experience-section">
                 <div class="experience-timeline">
@@ -1417,10 +2688,14 @@
                                     <i class="fas fa-industry"></i>
                                     METALTRONIC S.A. | Ecuador
                                 </div>
-                                <h3 class="experience-position">Programador de Sistemas</h3>
+                                <h3 class="experience-position">Programador de Sistemas · Líder encargado del área de Desarrollo</h3>
                             </div>
                             <div class="experience-period mono">07/2017 – 12/2024</div>
                         </div>
+
+                        <p class="experience-description">
+                            Coordiné un equipo de 5 personas: 2 freelancers por horas asignados al área, 2 pasantes y 1 persona fija del departamento. El entorno atendido incluía una nómina de 500 trabajadores, 250 laptops, 20 sucursales de ventas, 5 distribuidores y una planta de ensamblaje de motocicletas y motocarros.
+                        </p>
                         
                         <div class="impact-metrics">
                             <div class="metric">
@@ -1584,6 +2859,106 @@
                             <li>Implementación de tecnologías web para crear interfaces intuitivas y amigables</li>
                         </ul>
                     </div>
+
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div class="experience-title-container">
+                                <div class="experience-company">
+                                    <i class="fas fa-server"></i>
+                                    L.E.D.S.Y.S. de Venezuela | Barquisimeto, Lara
+                                </div>
+                                <h3 class="experience-position">Gerente de Tecnología y Logística</h3>
+                            </div>
+                            <div class="experience-period mono">02/2006 – 01/2010 · Jornada completa</div>
+                        </div>
+
+                        <p class="experience-description">
+                            Gestión de tecnología, bases de datos, desarrollo de aplicaciones, infraestructura,
+                            redes y soporte a clientes y usuarios.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span class="tech-stack-item">Oracle</span>
+                            <span class="tech-stack-item">SQL Server 2000–2005</span>
+                            <span class="tech-stack-item">Access</span>
+                            <span class="tech-stack-item">DBF</span>
+                            <span class="tech-stack-item">Visual Basic 6.0</span>
+                            <span class="tech-stack-item">VB.NET</span>
+                            <span class="tech-stack-item">Windows y Linux</span>
+                        </div>
+
+                        <ul class="experience-highlights">
+                            <li>Administré bases de datos Oracle, SQL Server, Access y DBF, y desarrollé soluciones con Oracle, Visual Basic 6.0 y VB.NET</li>
+                            <li>Diseñé, desarrollé e implementé servidores en Windows y Linux; también administré redes y brindé soporte a usuarios</li>
+                            <li>Implementé soluciones de TI e instalé cámaras de seguridad</li>
+                            <li>Diseñé y desarrollé sitios web</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div class="experience-title-container">
+                                <div class="experience-company">
+                                    <i class="fas fa-database"></i>
+                                    Inversiones RB S. R. L. | Barquisimeto, Lara
+                                </div>
+                                <h3 class="experience-position">Analista de Sistemas</h3>
+                            </div>
+                            <div class="experience-period mono">02/2007 – 09/2008 · Jornada parcial</div>
+                        </div>
+
+                        <p class="experience-description">
+                            Análisis y desarrollo de aplicaciones, administración de bases de datos y servidores,
+                            y soporte a redes y usuarios.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span class="tech-stack-item">Oracle</span>
+                            <span class="tech-stack-item">Access</span>
+                            <span class="tech-stack-item">DBF</span>
+                            <span class="tech-stack-item">Visual Basic 6.0</span>
+                            <span class="tech-stack-item">VB.NET</span>
+                            <span class="tech-stack-item">Clipper 5.01</span>
+                        </div>
+
+                        <ul class="experience-highlights">
+                            <li>Administré bases de datos Oracle, Access y DBF</li>
+                            <li>Diseñé y programé aplicaciones con Oracle, Visual Basic 6.0, VB.NET y Clipper 5.01</li>
+                            <li>Administré redes y servidores, y brindé soporte a usuarios</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div class="experience-title-container">
+                                <div class="experience-company">
+                                    <i class="fas fa-code"></i>
+                                    WizardSystems (Grupo Ultracolor) | Barquisimeto, Lara
+                                </div>
+                                <h3 class="experience-position">Desarrollador</h3>
+                            </div>
+                            <div class="experience-period mono">03/2002 – 01/2007 · Jornada completa</div>
+                        </div>
+
+                        <p class="experience-description">
+                            Desarrollo de aplicaciones y administración de bases de datos, junto con soporte técnico,
+                            de redes y servidores para 8 tiendas del grupo.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span class="tech-stack-item">Oracle</span>
+                            <span class="tech-stack-item">Visual Basic 6.0</span>
+                            <span class="tech-stack-item">Access</span>
+                            <span class="tech-stack-item">Redes y servidores</span>
+                            <span class="tech-stack-item">Soporte técnico</span>
+                        </div>
+
+                        <ul class="experience-highlights">
+                            <li>Programé aplicaciones con Oracle y Visual Basic 6.0</li>
+                            <li>Administré bases de datos Oracle y Access</li>
+                            <li>Brindé soporte técnico a 8 tiendas, incluyendo redes y servidores</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1639,6 +3014,25 @@
 
     <script>
         const allProjects = [
+            {
+                id: 12,
+                title: "Verónica Mark-3 + ATHENA Management Suite",
+                year: "2026",
+                category: "enterprise",
+                tags: ["Software propio", "Gestión de activos TI", "IA local"],
+                description: "Una solución compuesta por un agente local para Windows que recoge información técnica y brinda asistencia, junto a una consola web para organizar activos, asignaciones, historiales y reportes.",
+                image: "assets/veronica-athena-flow.svg",
+                tech: ["Python", "Django", "Windows", "LM Studio / Ollama", , "Docker", "SQL Express", "JavaScript", "HTML/CSS"],
+                productPage: "veronica-athena.html",
+                live: null,
+                featured: true,
+                featuredLabel: "Software propio",
+                details: {
+                    "Componentes": "Agente local + consola web",
+                    "Enfoque": "Inventario y gestión de activos tecnológicos",
+                    "Estado": "Pruebas finales y materiales comerciales en preparación"
+                }
+            },
             {
                 id: 1,
                 title: "Quantitative Trading Architecture",
@@ -1850,116 +3244,6 @@
             }
         ];
 
-        class PillarsCarousel {
-            constructor() {
-                this.carousel = document.getElementById('pillarsCarousel');
-                this.prevBtn = document.getElementById('prevBtn');
-                this.nextBtn = document.getElementById('nextBtn');
-                this.indicators = document.querySelectorAll('.carousel-indicator');
-                this.currentSlideElement = document.getElementById('currentSlide');
-                this.totalSlidesElement = document.getElementById('totalSlides');
-                
-                this.currentSlide = 0;
-                this.totalSlides = this.indicators.length;
-                
-                this.init();
-            }
-            
-            init() {
-                this.prevBtn.addEventListener('click', () => this.prevSlide());
-                this.nextBtn.addEventListener('click', () => this.nextSlide());
-                
-                this.indicators.forEach((indicator, index) => {
-                    indicator.addEventListener('click', () => this.goToSlide(index));
-                });
-                
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'ArrowLeft') this.prevSlide();
-                    if (e.key === 'ArrowRight') this.nextSlide();
-                });
-                
-                this.setupTouchEvents();
-                this.totalSlidesElement.textContent = this.totalSlides;
-                this.updateUI();
-                this.startAutoRotation();
-            }
-            
-            updateUI() {
-                this.carousel.style.transform = `translateX(-${this.currentSlide * 100}%)`;
-                
-                this.indicators.forEach((indicator, index) => {
-                    if (index === this.currentSlide) {
-                        indicator.classList.add('active');
-                    } else {
-                        indicator.classList.remove('active');
-                    }
-                });
-                
-                this.currentSlideElement.textContent = this.currentSlide + 1;
-                this.prevBtn.disabled = this.currentSlide === 0;
-                this.nextBtn.disabled = this.currentSlide === this.totalSlides - 1;
-            }
-            
-            prevSlide() {
-                if (this.currentSlide > 0) {
-                    this.currentSlide--;
-                    this.updateUI();
-                    this.resetAutoRotation();
-                }
-            }
-            
-            nextSlide() {
-                if (this.currentSlide < this.totalSlides - 1) {
-                    this.currentSlide++;
-                    this.updateUI();
-                    this.resetAutoRotation();
-                }
-            }
-            
-            goToSlide(index) {
-                this.currentSlide = index;
-                this.updateUI();
-                this.resetAutoRotation();
-            }
-            
-            setupTouchEvents() {
-                let startX = 0;
-                let endX = 0;
-                
-                this.carousel.addEventListener('touchstart', (e) => {
-                    startX = e.touches[0].clientX;
-                });
-                
-                this.carousel.addEventListener('touchmove', (e) => {
-                    endX = e.touches[0].clientX;
-                });
-                
-                this.carousel.addEventListener('touchend', () => {
-                    const diff = startX - endX;
-                    const minSwipeDistance = 50;
-                    
-                    if (Math.abs(diff) > minSwipeDistance) {
-                        if (diff > 0 && this.currentSlide < this.totalSlides - 1) {
-                            this.nextSlide();
-                        } else if (diff < 0 && this.currentSlide > 0) {
-                            this.prevSlide();
-                        }
-                    }
-                });
-            }
-            
-            startAutoRotation() {
-                this.autoRotateInterval = setInterval(() => {
-                    this.nextSlide();
-                }, 10000);
-            }
-            
-            resetAutoRotation() {
-                clearInterval(this.autoRotateInterval);
-                this.startAutoRotation();
-            }
-        }
-
         function renderProjects(filter = 'todos') {
             const container = document.getElementById('projects-container');
             container.innerHTML = '';
@@ -1982,14 +3266,14 @@
             }
             
             filteredProjects.forEach(project => {
-                const projectElement = document.createElement('div');
+                const projectElement = document.createElement('article');
                 projectElement.className = `project-card ${project.featured ? 'featured-project' : ''}`;
                 
                 if (project.featured) {
                     projectElement.innerHTML = `
-                        <div class="featured-badge">⭐ PROYECTO DESTACADO</div>
+                        <div class="featured-badge">${project.featuredLabel || 'Proyecto destacado'}</div>
                         <div class="project-image">
-                            <img src="${project.image}" alt="${project.title}" 
+                            <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async"
                                  onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'">
                         </div>
                         <div class="project-content">
@@ -2004,24 +3288,31 @@
                                 ${project.tech.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
                             </div>
                             
-                            <div style="margin: 20px 0; padding: 16px; background: rgba(26, 36, 63, 0.5); border-radius: 8px; border-left: 3px solid var(--gold-accent);">
-                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; font-size: 0.9rem;">
+                            <div class="project-details">
+                                <div class="project-detail-grid">
                                     ${Object.entries(project.details || {}).map(([key, value]) => `
                                         <div>
-                                            <span style="color: var(--slate-gray);">${key}:</span><br>
-                                            <span style="color: var(--platinum); font-weight: 500;">${value}</span>
+                                            <span class="detail-label">${key}:</span><br>
+                                            <span class="detail-value">${value}</span>
                                         </div>
                                     `).join('')}
                                 </div>
                             </div>
                             
                             <div class="project-links">
-                                <a href="${project.github}" target="_blank" class="project-link">
-                                    <i class="fab fa-github"></i>
-                                    Ver Proyecto
-                                </a>
+                                ${project.productPage ? `
+                                    <a href="${project.productPage}" class="project-link">
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                        Conocer la solución
+                                    </a>
+                                ` : project.github ? `
+                                    <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="project-link">
+                                        <i class="fab fa-github" aria-hidden="true"></i>
+                                        Ver Proyecto
+                                    </a>
+                                ` : ''}
                                 ${project.live ? `
-                                    <a href="${project.live}" target="_blank" class="project-link">
+                                    <a href="${project.live}" target="_blank" rel="noopener noreferrer" class="project-link">
                                         <i class="fas fa-external-link-alt"></i>
                                         Ver Demo
                                     </a>
@@ -2032,23 +3323,14 @@
                 } else {
                     projectElement.innerHTML = `
                         <div class="project-image">
-                            <img src="${project.image}" alt="${project.title}" 
+                            <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async"
                                  onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'">
                         </div>
                         <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-year mono">${project.year}</span>
-                                <span class="project-category mono">${project.tags.slice(0, 2).join(' • ')}</span>
-                            </div>
                             <h3 class="project-title">${project.title}</h3>
                             <p class="project-description">${project.description}</p>
-                            
-                            <div class="project-tech">
-                                ${project.tech.slice(0, 4).map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
-                            </div>
-                            
                             <div class="project-links">
-                                <a href="${project.github}" target="_blank" class="project-link">
+                                <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="project-link">
                                     <i class="fab fa-github"></i>
                                     Ver Proyecto
                                 </a>
@@ -2060,94 +3342,23 @@
                 container.appendChild(projectElement);
             });
             
-            setTimeout(() => {
-                document.querySelectorAll('.project-card').forEach(card => {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(20px)';
-                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                    
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, 100);
-                });
-            }, 50);
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            const pillarsCarousel = new PillarsCarousel();
             renderProjects();
             
             document.querySelectorAll('.filter-btn').forEach(button => {
                 button.addEventListener('click', function() {
                     document.querySelectorAll('.filter-btn').forEach(btn => {
                         btn.classList.remove('active');
+                        btn.setAttribute('aria-pressed', 'false');
                     });
                     this.classList.add('active');
+                    this.setAttribute('aria-pressed', 'true');
                     const filter = this.getAttribute('data-filter');
                     renderProjects(filter);
                 });
             });
-            
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    document.querySelectorAll('.nav-link').forEach(l => {
-                        l.style.color = 'var(--slate-gray)';
-                    });
-                    this.style.color = 'var(--gold-accent)';
-                    
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    
-                    const targetSection = document.querySelector(targetId);
-                    if (targetSection) {
-                        window.scrollTo({
-                            top: targetSection.offsetTop - 100,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-            
-            const stats = document.querySelectorAll('.stat-number');
-            stats.forEach(stat => {
-                const target = parseInt(stat.textContent);
-                let current = 0;
-                const increment = target / 50;
-                
-                const updateCounter = () => {
-                    if (current < target) {
-                        current += increment;
-                        stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : '');
-                        setTimeout(updateCounter, 40);
-                    } else {
-                        stat.textContent = target + (stat.textContent.includes('+') ? '+' : '');
-                    }
-                };
-                
-                const observer = new IntersectionObserver((entries) => {
-                    if (entries[0].isIntersecting) {
-                        updateCounter();
-                        observer.disconnect();
-                    }
-                });
-                
-                observer.observe(stat.parentElement);
-            });
-            
-            function adjustHeroHeight() {
-                const hero = document.querySelector('.hero');
-                if (window.innerWidth < 768) {
-                    hero.style.minHeight = 'calc(' + (window.innerHeight * 0.9) + 'px)';
-                } else {
-                    hero.style.minHeight = '100vh';
-                }
-            }
-            
-            adjustHeroHeight();
-            window.addEventListener('resize', adjustHeroHeight);
         });
     </script>
 </body>

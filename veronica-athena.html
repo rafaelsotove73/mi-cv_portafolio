@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="Conoce Verónica Mark-3 + ATHENA Management Suite: un agente local para Windows y una consola web de gestión de activos tecnológicos.">
+    <title>Verónica Mark-3 + ATHENA | Rafael Soto</title>
+    <style>
+        @font-face {
+            font-family: "DM Serif Display";
+            src: url("assets/fonts/DMSerifDisplay-Regular.ttf") format("truetype");
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/DMSans-Regular.ttf") format("truetype");
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/DMSans-Medium.ttf") format("truetype");
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/DMSans-Semibold.ttf") format("truetype");
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+        }
+
+        :root {
+            color-scheme: light;
+            --paper: #f5f2eb;
+            --paper-deep: #ebe7dd;
+            --surface: #fffdf8;
+            --surface-soft: #e8ede5;
+            --ink: #1d302b;
+            --muted: #59665f;
+            --forest: #244b42;
+            --green: #3e776c;
+            --terracotta: #a45f40;
+            --line: rgba(29, 48, 43, 0.16);
+            --content-width: 1240px;
+            --ease: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 6rem;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+            caret-color: var(--terracotta);
+        }
+
+        ::selection {
+            background: #d7e5dc;
+            color: var(--ink);
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--green);
+            outline-offset: 4px;
+        }
+
+        a {
+            color: inherit;
+            text-underline-offset: 0.2em;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            color: var(--ink);
+            font-family: "DM Serif Display", Georgia, serif;
+            font-weight: 400;
+            letter-spacing: -0.025em;
+            line-height: 1.08;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .container {
+            width: min(var(--content-width), calc(100% - 2.5rem));
+            margin-inline: auto;
+        }
+
+        .skip-link {
+            position: absolute;
+            z-index: 100;
+            top: 0.75rem;
+            left: 0.75rem;
+            padding: 0.65rem 1rem;
+            transform: translateY(-180%);
+            border-radius: 6px;
+            background: var(--forest);
+            color: var(--surface);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .site-header {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            border-bottom: 1px solid var(--line);
+            background: rgba(245, 242, 235, 0.96);
+        }
+
+        .nav-inner {
+            display: flex;
+            min-height: 76px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .brand {
+            color: var(--ink);
+            font-family: "DM Serif Display", Georgia, serif;
+            font-size: 1.3rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            color: var(--terracotta);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(1rem, 2.5vw, 2rem);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: color var(--ease);
+        }
+
+        .nav-link:hover,
+        .nav-link[aria-current="page"] {
+            color: var(--forest);
+        }
+
+        .nav-contact {
+            color: var(--forest);
+            font-weight: 600;
+        }
+
+        .hero {
+            overflow: hidden;
+            padding-block: clamp(4.5rem, 9vw, 8rem);
+            background: var(--surface-soft);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+            align-items: center;
+            column-gap: clamp(2.5rem, 6vw, 6rem);
+            row-gap: clamp(1.5rem, 3vw, 2.5rem);
+        }
+
+        .hero h1 {
+            grid-column: 1 / -1;
+            position: relative;
+            max-width: none;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--line);
+            font-size: clamp(2.675rem, 3.8vw, 2.9rem);
+        }
+
+        .hero h1::after {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 4.5rem;
+            height: 2px;
+            background: var(--terracotta);
+            content: "";
+        }
+
+        @media (min-width: 1200px) {
+            .hero h1 {
+                white-space: nowrap;
+            }
+        }
+
+        .hero-copy > p {
+            max-width: 62ch;
+            margin-top: 1.5rem;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+        }
+
+        .product-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-top: 1.4rem;
+            color: var(--forest);
+            font-size: 0.91rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 0.58rem;
+            height: 0.58rem;
+            border-radius: 50%;
+            background: var(--terracotta);
+            box-shadow: 0 0 0 4px rgba(164, 95, 64, 0.12);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.85rem 1.3rem;
+            margin-top: 2rem;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid var(--forest);
+            border-radius: 7px;
+            background: var(--forest);
+            color: var(--surface);
+            font-weight: 600;
+            text-decoration: none;
+            transition: background var(--ease), color var(--ease), transform var(--ease);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            background: #193a33;
+        }
+
+        .button-secondary {
+            border-color: transparent;
+            background: transparent;
+            color: var(--forest);
+        }
+
+        .button-secondary:hover {
+            background: rgba(36, 75, 66, 0.08);
+            color: var(--forest);
+        }
+
+        .architecture-figure {
+            margin: 0;
+        }
+
+        .architecture-figure img {
+            width: 100%;
+            border-radius: 16px;
+        }
+
+        .architecture-figure figcaption {
+            margin-top: 0.7rem;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .concept-gallery {
+            display: grid;
+            grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+            align-items: start;
+            gap: clamp(0.85rem, 2vw, 1.4rem);
+        }
+
+        .concept-figure {
+            min-width: 0;
+            margin: 0;
+        }
+
+        .concept-figure img {
+            width: 100%;
+            height: auto;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: 0 18px 42px rgba(29, 48, 43, 0.12);
+        }
+
+        .concept-figure figcaption {
+            margin: 0.65rem 0.15rem 0;
+            color: var(--muted);
+            font-size: 0.76rem;
+            line-height: 1.5;
+        }
+
+        #solucion .architecture-figure {
+            max-width: 960px;
+            margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+        }
+
+        .section {
+            padding-block: clamp(4.5rem, 8vw, 7rem);
+        }
+
+        .section-heading {
+            max-width: 72ch;
+        }
+
+        .section-heading h2 {
+            max-width: 17ch;
+            font-size: clamp(2.35rem, 4vw, 3.55rem);
+        }
+
+        .section-heading p {
+            margin-top: 1.1rem;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        .flow-steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-top: 3rem;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .flow-step {
+            padding: 1.7rem clamp(1rem, 2.5vw, 2rem) 1.9rem 0;
+        }
+
+        .flow-step + .flow-step {
+            padding-left: clamp(1rem, 2.5vw, 2rem);
+            border-left: 1px solid var(--line);
+        }
+
+        .flow-step h3 {
+            font-size: 1.55rem;
+        }
+
+        .flow-step p {
+            margin-top: 0.55rem;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .components {
+            background: var(--surface);
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(2rem, 6vw, 6rem);
+        }
+
+        .component {
+            padding-top: 1.35rem;
+            border-top: 2px solid var(--forest);
+        }
+
+        .component h2 {
+            font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+        }
+
+        .component-type {
+            margin-top: 0.75rem;
+            color: var(--terracotta);
+            font-size: 0.93rem;
+            font-weight: 600;
+        }
+
+        .component-intro {
+            max-width: 58ch;
+            margin-top: 1rem;
+            color: var(--muted);
+        }
+
+        .capability-list {
+            margin: 1.8rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .capability-list li {
+            padding: 1rem 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .capability-list strong {
+            display: block;
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .capability-list span {
+            display: block;
+            margin-top: 0.25rem;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .intelligence {
+            background: var(--paper-deep);
+        }
+
+        .intelligence-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(260px, 0.75fr);
+            align-items: center;
+            gap: clamp(2rem, 6vw, 6rem);
+        }
+
+        .intelligence-copy h2 {
+            max-width: 15ch;
+            font-size: clamp(2.35rem, 4vw, 3.5rem);
+        }
+
+        .intelligence-copy p {
+            max-width: 64ch;
+            margin-top: 1.1rem;
+            color: var(--muted);
+        }
+
+        .control-note {
+            padding: clamp(1.6rem, 3vw, 2.5rem);
+            border-radius: 14px;
+            background: var(--forest);
+            color: var(--surface);
+            box-shadow: 0 12px 28px rgba(29, 48, 43, 0.12);
+        }
+
+        .control-note h3 {
+            color: var(--surface);
+            font-size: 1.65rem;
+        }
+
+        .control-note p {
+            margin-top: 0.75rem;
+            color: #edf2eb;
+            font-size: 0.96rem;
+        }
+
+        .roadmap {
+            padding-block: clamp(4rem, 7vw, 6rem);
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 5vw, 5rem);
+            margin-top: 2.4rem;
+            padding-block: 1.7rem;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .roadmap-block h3 {
+            font-size: 1.55rem;
+        }
+
+        .roadmap-block p {
+            margin-top: 0.55rem;
+            color: var(--muted);
+        }
+
+        .availability {
+            padding-block: clamp(4rem, 7vw, 6rem);
+            background: var(--surface-soft);
+        }
+
+        .availability-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: end;
+            gap: 2rem;
+        }
+
+        .availability h2 {
+            max-width: 17ch;
+            font-size: clamp(2.25rem, 4vw, 3.4rem);
+        }
+
+        .availability p {
+            max-width: 70ch;
+            margin-top: 1rem;
+            color: var(--muted);
+        }
+
+        .site-footer {
+            padding-block: 2rem;
+            background: var(--forest);
+            color: var(--surface);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem 2rem;
+        }
+
+        .footer-inner a {
+            color: var(--surface);
+            text-decoration-color: rgba(255, 253, 248, 0.55);
+        }
+
+        .footer-inner p {
+            color: #e6eee8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-copy {
+                max-width: 700px;
+            }
+
+            .architecture-figure {
+                max-width: 760px;
+            }
+
+            .concept-gallery {
+                width: min(100%, 620px);
+                justify-self: center;
+            }
+
+            .intelligence-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .control-note {
+                max-width: 700px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: min(var(--content-width), calc(100% - 2rem));
+            }
+
+            .nav-inner {
+                min-height: 68px;
+                flex-wrap: wrap;
+                gap: 0.2rem 1rem;
+                padding-block: 0.65rem;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.5rem;
+            }
+
+            .nav-link {
+                font-size: 0.82rem;
+            }
+
+            .hero {
+                padding-block: 3.8rem 4.2rem;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.675rem, 11vw, 2.9rem);
+            }
+
+            .hero-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .flow-steps,
+            .component-grid,
+            .roadmap-grid,
+            .availability-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-step,
+            .flow-step + .flow-step {
+                padding: 1.25rem 0;
+                border-left: 0;
+            }
+
+            .flow-step + .flow-step {
+                border-top: 1px solid var(--line);
+            }
+
+            .component-grid {
+                gap: 3rem;
+            }
+
+            .availability-inner {
+                align-items: start;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--paper-deep);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            border: 2px solid var(--paper-deep);
+            border-radius: 10px;
+            background: #8ca399;
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html">Rafael Soto<span>.</span></a>
+            <nav aria-label="Navegación principal">
+                <ul class="nav-links">
+                    <li><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li><a class="nav-link" href="index.html#proyectos">Proyectos</a></li>
+                    <li><a class="nav-link" href="#solucion">La solución</a></li>
+                    <li><a class="nav-link nav-contact" href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <h1 id="hero-title">Dos aplicaciones. Una solución para los activos de TI.</h1>
+                <div class="hero-copy">
+                    <p>
+                        Verónica Mark-3 recoge información y ofrece asistencia local en los equipos.
+                        ATHENA Management Suite reúne esos datos en una consola web para organizar
+                        activos, asignaciones e historial.
+                    </p>
+                    <div class="product-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        Software propio · presentación comercial en preparación
+                    </div>
+                    <div class="hero-actions">
+                        <a class="button" href="#solucion">Explorar la solución</a>
+                        <a class="button button-secondary" href="#contacto">Consultar el producto</a>
+                    </div>
+                </div>
+                <div class="concept-gallery" aria-label="Conceptos visuales de Verónica Mark-3 y ATHENA">
+                    <figure class="concept-figure">
+                        <img src="assets/veronica-mark3-concept.png" alt="Boceto conceptual de una figura tecnológica de cuerpo completo con anotaciones de diseño, titulado Verónica Mark-3." fetchpriority="high" decoding="async">
+                        <figcaption>Verónica Mark-3 · concepto visual. La aplicación es un agente de escritorio para Windows.</figcaption>
+                    </figure>
+                    <figure class="concept-figure">
+                        <img src="assets/athena-management-suite-concept.png" alt="Ilustración conceptual de ATHENA Management Suite: una figura de inteligencia estratégica rodeada de paneles de análisis y gestión de activos." loading="lazy" decoding="async">
+                        <figcaption>ATHENA Management Suite · concepto visual, no captura de la interfaz.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="solucion" aria-labelledby="solution-title">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 id="solution-title">Del equipo al inventario central.</h2>
+                    <p>
+                        Cada aplicación resuelve una parte distinta del trabajo. El flujo conecta
+                        la recolección en los equipos con la gestión cotidiana de los activos.
+                    </p>
+                </div>
+                <div class="flow-steps">
+                    <article class="flow-step">
+                        <h3>En cada equipo</h3>
+                        <p>Verónica registra información técnica del dispositivo y permite consultar asistencia local.</p>
+                    </article>
+                    <article class="flow-step">
+                        <h3>Con conexión configurada</h3>
+                        <p>Los registros pueden sincronizarse con SQL Server cuando la conexión está habilitada.</p>
+                    </article>
+                    <article class="flow-step">
+                        <h3>Desde ATHENA</h3>
+                        <p>El equipo de gestión consulta activos, asignaciones, historial, documentos y reportes.</p>
+                    </article>
+                </div>
+                <figure class="architecture-figure">
+                    <img src="assets/veronica-athena-flow.svg" alt="Diagrama del flujo entre Verónica Mark-3 en equipos Windows y ATHENA, la consola web central." loading="lazy" decoding="async">
+                    <figcaption>Esquema funcional; no es una captura de las interfaces.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section components" aria-label="Aplicaciones que componen la solución">
+            <div class="container component-grid">
+                <article class="component" id="veronica" aria-labelledby="veronica-title">
+                    <h2 id="veronica-title">Verónica Mark-3</h2>
+                    <p class="component-type">Agente de escritorio para Windows</p>
+                    <p class="component-intro">
+                        Un asistente local que ayuda a conocer el estado del equipo y orienta
+                        tareas de soporte sin sustituir el criterio de la persona responsable.
+                    </p>
+                    <ul class="capability-list">
+                        <li>
+                            <strong>Inventario técnico</strong>
+                            <span>Recopila datos de hardware, sistema operativo, red, software, servicios y rendimiento.</span>
+                        </li>
+                        <li>
+                            <strong>Asistencia con IA local</strong>
+                            <span>Puede conectarse a modelos locales mediante LM Studio u Ollama.</span>
+                        </li>
+                        <li>
+                            <strong>Diagnóstico y mantenimiento guiado</strong>
+                            <span>Ofrece herramientas de apoyo; las acciones sensibles requieren confirmación según el contexto.</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="component" id="athena" aria-labelledby="athena-title">
+                    <h2 id="athena-title">ATHENA</h2>
+                    <p class="component-type">Consola web de gestión</p>
+                    <p class="component-intro">
+                        Un espacio central para organizar los equipos y mantener un historial
+                        útil para las tareas de gestión y seguimiento.
+                    </p>
+                    <ul class="capability-list">
+                        <li>
+                            <strong>Activos y asignaciones</strong>
+                            <span>Organiza equipos y su relación con usuarios o responsables.</span>
+                        </li>
+                        <li>
+                            <strong>Trazabilidad y documentación</strong>
+                            <span>Registra historial y apoya los procesos de entrega y devolución.</span>
+                        </li>
+                        <li>
+                            <strong>Identificación y seguimiento</strong>
+                            <span>Incluye etiquetas QR, alertas y reportes para facilitar la consulta de los activos.</span>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="section intelligence" aria-labelledby="intelligence-title">
+            <div class="container intelligence-grid">
+                <div class="intelligence-copy">
+                    <h2 id="intelligence-title">IA local, con supervisión humana.</h2>
+                    <p>
+                        Verónica puede trabajar con modelos locales de LM Studio u Ollama. La
+                        asistencia se plantea como una herramienta para apoyar el trabajo: las
+                        decisiones siguen en manos de la persona y las operaciones sensibles
+                        requieren control y confirmación.
+                    </p>
+                    <p>
+                        La ejecución del modelo local y la sincronización opcional con SQL Server
+                        son partes distintas de la configuración.
+                    </p>
+                </div>
+                <aside class="control-note" aria-label="Principio de operación">
+                    <h3>La tecnología amplifica el trabajo.</h3>
+                    <p>
+                        No reemplaza la autorización del usuario ni la supervisión del equipo
+                        responsable de TI.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="roadmap" aria-labelledby="roadmap-title">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 id="roadmap-title">Lo actual y lo que viene.</h2>
+                    <p>La presentación distingue las funciones documentadas de las ideas para siguientes versiones.</p>
+                </div>
+                <div class="roadmap-grid">
+                    <div class="roadmap-block">
+                        <h3>En la solución actual</h3>
+                        <p>Inventario de equipos, asistencia local, gestión de activos, asignaciones, historial y reportes.</p>
+                    </div>
+                    <div class="roadmap-block">
+                        <h3>Para futuras versiones</h3>
+                        <p>Automatización ampliada de soporte e integración CRM: no se presentan como funciones disponibles hoy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="availability" id="contacto" aria-labelledby="availability-title">
+            <div class="container availability-inner">
+                <div>
+                    <h2 id="availability-title">Una solución propia, en preparación.</h2>
+                    <p>
+                        El proyecto está en fase final de pruebas. Los videos de presentación y
+                        materiales de instalación están en preparación; consulta directamente
+ para conocer el estado y el alcance comercial.
+                    </p>
+                </div>
+                <a class="button" href="mailto:rafaelsotove73@gmail.com?subject=Consulta%20sobre%20Ver%C3%B3nica%20Mark-3%20y%20ATHENA">Conversar sobre el producto</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Verónica Mark-3 + ATHENA Management Suite · Una solución propia de Rafael Soto</p>
+            <a href="index.html#proyectos">Volver al portafolio</a>
+        </div>
+    </footer>
+</body>
+</html>
