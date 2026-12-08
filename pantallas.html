@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <meta name="description" content="Galería de pantallas operativas reales de Verónica Mark-3 y ATHENA Management Suite.">
+    <title>Pantallas operativas | Verónica Mark-3 + ATHENA</title>
+    <style>
+        @font-face {
+            font-family: "DM Serif Display";
+            src: url("assets/fonts/DMSerifDisplay-Regular.ttf") format("truetype");
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/DMSans-Regular.ttf") format("truetype");
+            font-weight: 400;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "DM Sans";
+            src: url("assets/fonts/DMSans-Semibold.ttf") format("truetype");
+            font-weight: 600;
+            font-display: swap;
+        }
+
+        :root {
+            color-scheme: light;
+            --paper: #f5f2eb;
+            --paper-deep: #ebe7dd;
+            --surface: #fffdf8;
+            --surface-soft: #e8ede5;
+            --ink: #1d302b;
+            --muted: #59665f;
+            --forest: #244b42;
+            --terracotta: #a45f40;
+            --line: rgba(29, 48, 43, 0.16);
+            --content-width: 1240px;
+            --ease: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            font-family: "DM Serif Display", Georgia, serif;
+            font-weight: 400;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+        }
+
+        p { margin: 0; }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+
+        .container {
+            width: min(var(--content-width), calc(100% - 2.5rem));
+            margin-inline: auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid var(--line);
+            background: rgba(245, 242, 235, 0.96);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-inner {
+            display: flex;
+            min-height: 76px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .brand {
+            font-family: "DM Serif Display", Georgia, serif;
+            font-size: 1.3rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand span { color: var(--terracotta); }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--muted);
+            font-size: 0.92rem;
+            text-decoration: none;
+        }
+
+        .nav-link:hover { color: var(--forest); }
+
+        .gallery-hero {
+            padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem;
+            background: var(--surface-soft);
+        }
+
+        .gallery-hero h1 {
+            max-width: 20ch;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+        }
+
+        .gallery-hero p {
+            max-width: 65ch;
+            margin-top: 1rem;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 2.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 0.7rem 1.4rem;
+            border: 1px solid transparent;
+            border-radius: 999px 999px 0 0;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all var(--ease);
+        }
+
+        .tab-btn:hover { color: var(--forest); background: rgba(36, 75, 66, 0.06); }
+        .tab-btn.active {
+            background: var(--surface);
+            border-color: var(--line);
+            border-bottom-color: var(--surface);
+            color: var(--forest);
+            margin-bottom: -1px;
+        }
+
+        .app-panel {
+            display: none;
+            padding-block: 2.5rem 1rem;
+            animation: fadeIn 350ms ease;
+        }
+
+        .app-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .carousel {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            padding: 1.5rem;
+            border-radius: 18px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            transition: opacity 300ms ease;
+        }
+
+        .carousel-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--paper-deep);
+            aspect-ratio: 16 / 10;
+        }
+
+        .carousel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 200ms ease;
+        }
+
+        .carousel-info h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+        }
+
+        .carousel-info .module-tag {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.8rem;
+            border-radius: 999px;
+            background: var(--surface-soft);
+            color: var(--forest);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .carousel-info p {
+            margin-top: 1rem;
+            color: var(--muted);
+        }
+
+        .carousel-controls {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+        }
+
+        .carousel-controls button {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: var(--paper);
+            color: var(--forest);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all var(--ease);
+        }
+
+        .carousel-controls button:hover {
+            background: var(--forest);
+            color: var(--surface);
+            transform: translateY(-2px);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--ease);
+        }
+
+        .filter-chip:hover { border-color: var(--forest); color: var(--forest); }
+        .filter-chip.active {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+            color: var(--surface);
+        }
+
+        .thumbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+        }
+
+        .thumb {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--surface);
+            cursor: pointer;
+            transition: transform var(--ease), box-shadow var(--ease);
+            animation: thumbIn 400ms ease backwards;
+        }
+
+        .thumb:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(29, 48, 43, 0.1);
+        }
+
+        @keyframes thumbIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .thumb-img {
+            aspect-ratio: 16 / 10;
+            background: var(--paper-deep);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .thumb-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 500ms ease;
+        }
+
+        .thumb:hover .thumb-img img { transform: scale(1.05); }
+
+        .thumb-caption {
+            padding: 0.8rem 1rem;
+        }
+
+        .thumb-caption strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--ink);
+        }
+
+        .thumb-caption span {
+            display: block;
+            margin-top: 0.15rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .img-error {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            height: 100%;
+            background: #e0e0e0;
+            color: #888;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(15, 25, 22, 0.85);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 250ms ease;
+        }
+
+        .lightbox.open { display: flex; }
+
+        .lightbox-content {
+            position: relative;
+            max-width: min(1200px, 100%);
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-img {
+            max-height: 75vh;
+            width: auto;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .lightbox-caption {
+            margin-top: 1rem;
+            color: #fff;
+            text-align: center;
+            font-size: 0.95rem;
+            background: rgba(0,0,0,0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -3rem;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: background var(--ease);
+        }
+
+        .lightbox-nav:hover { background: rgba(255,255,255,0.35); }
+        .lightbox-prev { left: -4rem; }
+        .lightbox-next { right: -4rem; }
+
+        .gallery-footer {
+            padding-block: 3rem 4rem;
+            text-align: center;
+        }
+
+        .gallery-footer .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            background: var(--forest);
+            color: var(--surface);
+            text-decoration: none;
+            font-weight: 600;
+            transition: background var(--ease), transform var(--ease);
+        }
+
+        .gallery-footer .button:hover {
+            background: #193a33;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 860px) {
+            .carousel { grid-template-columns: 1fr; }
+            .lightbox-prev { left: 0.5rem; }
+            .lightbox-next { right: 0.5rem; }
+        }
+
+        @media (max-width: 640px) {
+            .container { width: calc(100% - 2rem); }
+            .nav-inner { min-height: 68px; }
+            .nav-links { gap: 1rem; }
+            .nav-link { font-size: 0.82rem; }
+            .gallery-hero h1 { font-size: clamp(2rem, 9vw, 3rem); }
+            .tabs { gap: 0.3rem; }
+            .tab-btn { padding: 0.6rem 1rem; font-size: 0.85rem; }
+            .thumbs-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.8rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html">Rafael Soto<span>.</span></a>
+            <nav aria-label="Navegación principal">
+                <ul class="nav-links">
+                    <li><a class="nav-link" href="veronica-athena.html">← Volver al proyecto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="gallery-hero">
+            <div class="container">
+                <h1>Pantallas operativas reales.</h1>
+                <p>
+                    Capturas del software funcionando, no maquetas. Explora el flujo de trabajo de
+                    Verónica Mark-3 y ATHENA Management Suite módulo a módulo.
+                </p>
+                <div class="tabs" role="tablist" aria-label="Seleccionar aplicación">
+                    <button class="tab-btn active" role="tab" aria-selected="true" data-target="veronica">Verónica Mark-3</button>
+                    <button class="tab-btn" role="tab" aria-selected="false" data-target="athena">ATHENA Management Suite</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <section class="app-panel active" id="panel-veronica" role="tabpanel" aria-label="Pantallas de Verónica Mark-3">
+                <div class="carousel" id="carousel-veronica">
+                    <div class="carousel-image">
+                        <img id="cv-img" src="" alt="" fetchpriority="high">
+                    </div>
+                    <div class="carousel-info">
+                        <span class="module-tag" id="cv-tag"></span>
+                        <h2 id="cv-title"></h2>
+                        <p id="cv-desc"></p>
+                        <div class="carousel-controls">
+                            <button id="cv-prev" aria-label="Pantalla anterior">←</button>
+                            <button id="cv-next" aria-label="Pantalla siguiente">→</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="thumbs-grid" id="thumbs-veronica"></div>
+            </section>
+
+            <section class="app-panel" id="panel-athena" role="tabpanel" aria-label="Pantallas de ATHENA">
+                <div class="carousel" id="carousel-athena">
+                    <div class="carousel-image">
+                        <img id="ca-img" src="" alt="" fetchpriority="high">
+                    </div>
+                    <div class="carousel-info">
+                        <span class="module-tag" id="ca-tag"></span>
+                        <h2 id="ca-title"></h2>
+                        <p id="ca-desc"></p>
+                        <div class="carousel-controls">
+                            <button id="ca-prev" aria-label="Pantalla anterior">←</button>
+                            <button id="ca-next" aria-label="Pantalla siguiente">→</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="filters" id="filters-athena" role="group" aria-label="Filtrar por módulo"></div>
+                <div class="thumbs-grid" id="thumbs-athena"></div>
+            </section>
+        </div>
+
+        <div class="gallery-footer">
+            <a class="button" href="veronica-athena.html">← Volver a la página del proyecto</a>
+        </div>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de la pantalla">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lb-close" aria-label="Cerrar">✕</button>
+            <img class="lightbox-img" id="lb-img" src="" alt="">
+            <p class="lightbox-caption" id="lb-caption"></p>
+            <button class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Anterior">←</button>
+            <button class="lightbox-nav lightbox-next" id="lb-next" aria-label="Siguiente">→</button>
+        </div>
+    </div>
+
+    <script>
+    // ====== DATOS ======
+    const dataVeronica = [
+        { src: "assets/screens/veronica-inicio.png", title: "Pantalla principal", tag: "Inicio", desc: "Punto de entrada al agente. Acceso a asistencia, diagnóstico y configuración." },
+        { src: "assets/screens/veronica-inicio-00.png", title: "Inicio alternativo", tag: "Inicio", desc: "Variante visual del arranque del agente." },
+        { src: "assets/screens/veronica-respuesta-modelo.png", title: "Respuesta del modelo", tag: "IA local", desc: "Ejemplo de interacción con el modelo local: consulta y respuesta del asistente." },
+        { src: "assets/screens/veronica-respuesta-modelo-01.png", title: "Respuesta del modelo (1)", tag: "IA local", desc: "Interacción con el modelo local: consulta técnica y respuesta contextual." },
+        { src: "assets/screens/veronica-respuesta-modelo-02.png", title: "Respuesta del modelo (2)", tag: "IA local", desc: "El agente mantiene el contexto y ofrece orientación paso a paso." },
+        { src: "assets/screens/veronica-respuesta-modelo-03.png", title: "Respuesta del modelo (3)", tag: "IA local", desc: "Cierre de la interacción con recomendaciones para el usuario." }
+    ];
+
+    const dataAthena = [
+        { src: "assets/screens/athena-dashboard.png", title: "Dashboard principal", tag: "Dashboard", desc: "Vista global del inventario: equipos, accesorios, estados y actividad reciente." },
+        { src: "assets/screens/athena-menu-dashboard-01.png", title: "Menú del dashboard", tag: "Dashboard", desc: "Navegación lateral con acceso a todos los módulos del sistema." },
+        { src: "assets/screens/athena-menu-dashboard-02.png", title: "Menú expandido", tag: "Dashboard", desc: "Vista ampliada del menú con secciones agrupadas por área funcional." },
+        { src: "assets/screens/athena-menu-dashboard-03.png", title: "Menú y accesos", tag: "Dashboard", desc: "Accesos rápidos a las tareas más frecuentes de gestión." },
+        { src: "assets/screens/athena-accesorios.png", title: "Catálogo de accesorios", tag: "Accesorios", desc: "Inventario global de periféricos y accesorios vinculados a equipos." },
+        { src: "assets/screens/athena-accesorios-01.png", title: "Accesorios (detalle)", tag: "Accesorios", desc: "Filtros y búsqueda avanzada sobre el catálogo de accesorios." },
+        { src: "assets/screens/athena-detalle-equipo.png", title: "Detalle de equipo", tag: "Equipos", desc: "Ficha completa de un equipo: hardware, software, asignación e historial." },
+        { src: "assets/screens/athena-empresa.png", title: "Empresa", tag: "Configuración", desc: "Datos de la organización y configuración general de la consola." },
+        { src: "assets/screens/athena-equipos-en-linea.png", title: "Equipos en línea", tag: "Equipos", desc: "Equipos conectados actualmente, con estado de sincronización en tiempo real." },
+        { src: "assets/screens/athena-gestion-estado.png", title: "Gestión de estados", tag: "Estados", desc: "Administración de los estados operativos de los activos." },
+        { src: "assets/screens/athena-gestion-estado-01.png", title: "Estados (detalle)", tag: "Estados", desc: "Configuración de estados y sus transiciones permitidas." },
+        { src: "assets/screens/athena-gestor-cartas.png", title: "Gestor de cartas", tag: "Documentación", desc: "Generación y gestión de documentos de entrega y devolución." },
+        { src: "assets/screens/athena-inventario-equipo.png", title: "Inventario de equipos 1 - 3", tag: "Equipos", desc: "Listado completo del parque tecnológico con filtros y búsqueda." },
+        { src: "assets/screens/athena-inventario-equipo-01.png", title: "Inventario de equipos 2 - 3", tag: "Equipos", desc: "Vista detallada de los componentes de un equipo." },
+        { src: "assets/screens/athena-inventario-equipo-02.png", title: "Inventario de equipos 3 - 3", tag: "Equipos", desc: "Historial de cambios y asignaciones del equipo." },
+        { src: "assets/screens/athena-listado-equipos.png", title: "Listado de equipos", tag: "Equipos", desc: "Tabla resumen con estado, usuario asignado y ubicación." },
+        { src: "assets/screens/athena-parametros-sistemas.png", title: "Parametros del sistema 1 - 7", tag: "Configuración", desc: "Ajustes globales de la aplicación y preferencias." },
+        { src: "assets/screens/athena-parametros-sistemas-01.png", title: "Parametros del sistema 2 - 7", tag: "Configuración", desc: "Configuración de notificaciones y alertas." },
+        { src: "assets/screens/athena-parametros-sistemas-02.png", title: "Parametros del sistema 3 - 7", tag: "Configuración", desc: "Gestión de roles y permisos de usuario." },
+        { src: "assets/screens/athena-parametros-sistemas-03.png", title: "Parametros del sistema 4 - 7", tag: "Configuración", desc: "Configuración de integraciones y sincronización." },
+        { src: "assets/screens/athena-parametros-sistemas-04.png", title: "Parametros del sistema 5 - 7", tag: "Configuración", desc: "Ajustes de respaldo y recuperación." },
+        { src: "assets/screens/athena-parametros-sistemas-05.png", title: "Parametros del sistema 6 - 7", tag: "Configuración", desc: "Personalización de la interfaz y del dashboard." },
+        { src: "assets/screens/athena-parametros-sistemas-06.png", title: "Parametros del sistema 7 - 7", tag: "Configuración", desc: "Configuración avanzada del sistema." },
+        { src: "assets/screens/athena-registro-equipos.png", title: "Registro de equipos", tag: "Equipos", desc: "Formulario de alta de nuevos equipos en el inventario." },
+        { src: "assets/screens/athena-registro-equipos-01.png", title: "Registro (detalle)", tag: "Equipos", desc: "Validación y confirmación del registro de un equipo." },
+        { src: "assets/screens/athena-respaldo-01.png", title: "Respaldo 1 - 3", tag: "Respaldos", desc: "Configuración y ejecución de respaldos de la base de datos." },
+        { src: "assets/screens/athena-respaldo-02.png", title: "Respaldo 2 - 3", tag: "Respaldos", desc: "Historial de respaldos realizados y su estado." },
+        { src: "assets/screens/athena-respaldo-03.png", title: "Respaldo 3 - 3", tag: "Respaldos", desc: "Restauración de un respaldo anterior." },
+        { src: "assets/screens/athena-usuarios-custodios.png", title: "Usuarios y custodios", tag: "Usuarios", desc: "Gestión de usuarios y responsables de los activos." },
+        { src: "assets/screens/athena-usuarios-custodios-01.png", title: "Usuarios -Custodios 1 - 5", tag: "Usuarios", desc: "Alta y edición de usuarios del sistema." },
+        { src: "assets/screens/athena-usuarios-custodios-02.png", title: "Usuarios -Custodios 2 - 5", tag: "Usuarios", desc: "Asignación de equipos a custodios." },
+        { src: "assets/screens/athena-usuarios-custodios-03.png", title: "Usuarios -Custodios 3 - 5", tag: "Usuarios", desc: "Historial de asignaciones por usuario." },
+        { src: "assets/screens/athena-usuarios-custodios-04.png", title: "Usuarios -Custodios 4 - 5", tag: "Usuarios", desc: "Búsqueda y filtrado de usuarios." },
+        { src: "assets/screens/athena-usuarios-custodios-07.png", title: "Usuarios -Custodios 5 - 5", tag: "Usuarios", desc: "Detalle del perfil de un custodio y sus equipos." }
+    ];
+
+    // ====== ESTADO ======
+    let currentVeronica = 0;
+    let currentAthena = 0;
+    let currentFilter = "Todos";
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    // ====== UTILIDADES ======
+    function renderCarousel(app, index) {
+        const data = app === "veronica" ? dataVeronica : dataAthena;
+        const prefix = app === "veronica" ? "cv" : "ca";
+        const item = data[index];
+        const img = document.getElementById(`${prefix}-img`);
+        
+        img.style.opacity = "0";
+        setTimeout(() => {
+            img.src = item.src;
+            img.alt = item.title;
+            document.getElementById(`${prefix}-tag`).textContent = item.tag;
+            document.getElementById(`${prefix}-title`).textContent = item.title;
+            document.getElementById(`${prefix}-desc`).textContent = item.desc;
+            img.style.opacity = "1";
+        }, 200);
+    }
+
+    // Manejo de errores de carga de imágenes
+    function handleImageError(imgElement, src, title) {
+        imgElement.style.display = "none";
+        const errorDiv = document.createElement("div");
+        errorDiv.className = "img-error";
+        errorDiv.innerHTML = `⚠️<br>Imagen no encontrada<br><small>${src}</small>`;
+        imgElement.parentElement.appendChild(errorDiv);
+    }
+
+    function renderThumbs(app) {
+        const data = app === "veronica" ? dataVeronica : dataAthena;
+        const container = document.getElementById(`thumbs-${app}`);
+        container.innerHTML = "";
+        data.forEach((item, i) => {
+            if (app === "athena" && currentFilter !== "Todos" && item.tag !== currentFilter) return;
+            const thumb = document.createElement("div");
+            thumb.className = "thumb";
+            thumb.style.animationDelay = `${i * 30}ms`;
+            
+            const imgContainer = document.createElement("div");
+            imgContainer.className = "thumb-img";
+            const img = document.createElement("img");
+            img.src = item.src;
+            img.alt = item.title;
+            img.loading = "lazy";
+            img.onerror = () => handleImageError(img, item.src, item.title);
+            imgContainer.appendChild(img);
+
+            const caption = document.createElement("div");
+            caption.className = "thumb-caption";
+            caption.innerHTML = `<strong>${item.title}</strong><span>${item.tag}</span>`;
+
+            thumb.appendChild(imgContainer);
+            thumb.appendChild(caption);
+            
+            thumb.addEventListener("click", () => openLightbox(app, i));
+            container.appendChild(thumb);
+        });
+    }
+
+    function renderFilters() {
+        const container = document.getElementById("filters-athena");
+        const tags = ["Todos", ...new Set(dataAthena.map(item => item.tag))];
+        container.innerHTML = "";
+        tags.forEach(tag => {
+            const btn = document.createElement("button");
+            btn.className = `filter-chip ${tag === currentFilter ? "active" : ""}`;
+            btn.textContent = tag;
+            btn.addEventListener("click", () => {
+                currentFilter = tag;
+                renderFilters();
+                renderThumbs("athena");
+            });
+            container.appendChild(btn);
+        });
+    }
+
+    // ====== CONTROLES ======
+    document.getElementById("cv-prev").addEventListener("click", () => {
+        currentVeronica = (currentVeronica - 1 + dataVeronica.length) % dataVeronica.length;
+        renderCarousel("veronica", currentVeronica);
+    });
+    document.getElementById("cv-next").addEventListener("click", () => {
+        currentVeronica = (currentVeronica + 1) % dataVeronica.length;
+        renderCarousel("veronica", currentVeronica);
+    });
+    document.getElementById("ca-prev").addEventListener("click", () => {
+        currentAthena = (currentAthena - 1 + dataAthena.length) % dataAthena.length;
+        renderCarousel("athena", currentAthena);
+    });
+    document.getElementById("ca-next").addEventListener("click", () => {
+        currentAthena = (currentAthena + 1) % dataAthena.length;
+        renderCarousel("athena", currentAthena);
+    });
+
+    // ====== PESTAÑAS ======
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab-btn").forEach(b => {
+                b.classList.remove("active");
+                b.setAttribute("aria-selected", "false");
+            });
+            document.querySelectorAll(".app-panel").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+            document.getElementById(`panel-${btn.dataset.target}`).classList.add("active");
+        });
+    });
+
+    // ====== LIGHTBOX ======
+    function openLightbox(app, index) {
+        const data = app === "veronica" ? dataVeronica : dataAthena;
+        const filteredData = app === "athena" && currentFilter !== "Todos"
+            ? data.filter(item => item.tag === currentFilter)
+            : data;
+        lightboxItems = filteredData;
+        lightboxIndex = filteredData.findIndex(item => item === data[index]);
+        if (lightboxIndex === -1) lightboxIndex = 0;
+        updateLightbox();
+        document.getElementById("lightbox").classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function updateLightbox() {
+        const item = lightboxItems[lightboxIndex];
+        const img = document.getElementById("lb-img");
+        img.src = item.src;
+        img.alt = item.title;
+        img.onerror = () => {
+            img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23e0e0e0'/%3E%3Ctext x='50%25' y='50%25' font-family='sans-serif' font-size='20' fill='%23888' text-anchor='middle'%3EImagen no disponible%3C/text%3E%3C/svg%3E";
+        };
+        document.getElementById("lb-caption").textContent = `${item.title} — ${item.desc}`;
+    }
+
+    function closeLightbox() {
+        document.getElementById("lightbox").classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox") closeLightbox();
+    });
+    document.getElementById("lb-prev").addEventListener("click", () => {
+        lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+        updateLightbox();
+    });
+    document.getElementById("lb-next").addEventListener("click", () => {
+        lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+        updateLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (!document.getElementById("lightbox").classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") {
+            lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+            updateLightbox();
+        }
+        if (e.key === "ArrowRight") {
+            lightboxIndex = (lightboxIndex + 1) % lightboxItems.length;
+            updateLightbox();
+        }
+    });
+
+    // ====== INICIALIZACIÓN ======
+    renderCarousel("veronica", 0);
+    renderCarousel("athena", 0);
+    renderThumbs("veronica");
+    renderThumbs("athena");
+    renderFilters();
+    </script>
+</body>
+</html>

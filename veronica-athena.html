@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f5f2eb">
     <meta name="description" content="Conoce Verónica Mark-3 + ATHENA Management Suite: un agente local para Windows y una consola web de gestión de activos tecnológicos.">
     <title>Verónica Mark-3 + ATHENA | Rafael Soto</title>
-    <style>
+<style>
         @font-face {
             font-family: "DM Serif Display";
             src: url("assets/fonts/DMSerifDisplay-Regular.ttf") format("truetype");
@@ -379,6 +379,96 @@
             font-size: 0.96rem;
         }
 
+        /* --- SECCIÓN: Pantallas operativas --- */
+        .screens-showcase {
+            background: var(--surface);
+        }
+
+        .screens-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(1.5rem, 4vw, 3rem);
+            margin-top: 3rem;
+        }
+
+        .screen-card {
+            display: block;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--paper);
+            text-decoration: none;
+            transition: transform var(--ease), box-shadow var(--ease);
+        }
+
+        .screen-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(29, 48, 43, 0.12);
+        }
+
+        .screen-card-media {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background: var(--surface-soft);
+        }
+
+        .screen-card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .screen-card:hover .screen-card-media img {
+            transform: scale(1.04);
+        }
+
+        .screen-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: var(--terracotta);
+            color: var(--surface);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .screen-card-body {
+            padding: 1.5rem 1.6rem 1.7rem;
+        }
+
+        .screen-card-body h3 {
+            font-size: 1.75rem;
+        }
+
+        .screen-card-body p {
+            margin-top: 0.5rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .screen-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1.1rem;
+            color: var(--forest);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .screen-link span {
+            transition: transform var(--ease);
+        }
+
+        .screen-card:hover .screen-link span {
+            transform: translateX(4px);
+        }
+
         .components {
             background: var(--surface);
         }
@@ -626,7 +716,8 @@
             .flow-steps,
             .component-grid,
             .roadmap-grid,
-            .availability-inner {
+            .availability-inner,
+            .screens-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -679,7 +770,7 @@
             border-radius: 10px;
             background: #8ca399;
         }
-    </style>
+</style>
 </head>
 <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -756,6 +847,43 @@
                     <img src="assets/veronica-athena-flow.svg" alt="Diagrama del flujo entre Verónica Mark-3 en equipos Windows y ATHENA, la consola web central." loading="lazy" decoding="async">
                     <figcaption>Esquema funcional; no es una captura de las interfaces.</figcaption>
                 </figure>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN: PANTALLAS OPERATIVAS -->
+        <section class="section screens-showcase" aria-labelledby="screens-title">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 id="screens-title">Pantallas operativas reales.</h2>
+                    <p>
+                        No son maquetas: son capturas del software funcionando. Explora los módulos
+                        principales de cada aplicación y descubre cómo se ve el trabajo real.
+                    </p>
+                </div>
+                <div class="screens-grid">
+                    <a class="screen-card" href="pantallas.html#veronica" aria-label="Explorar pantallas de Verónica Mark-3">
+                        <div class="screen-card-media">
+                            <img src="assets/screens/veronica-inicio.png" alt="Pantalla de inicio de Verónica Mark-3" loading="lazy">
+                            <span class="screen-badge">Capturas reales</span>
+                        </div>
+                        <div class="screen-card-body">
+                            <h3>Verónica Mark-3</h3>
+                            <p>Agente de escritorio · 8 capturas del flujo de asistencia local.</p>
+                            <span class="screen-link">Explorar las pantallas <span aria-hidden="true">→</span></span>
+                        </div>
+                    </a>
+                    <a class="screen-card" href="pantallas.html#athena" aria-label="Explorar pantallas de ATHENA">
+                        <div class="screen-card-media">
+                            <img src="assets/screens/athena-dashboard.png" alt="Dashboard de ATHENA" loading="lazy">
+                            <span class="screen-badge">Capturas reales</span>
+                        </div>
+                        <div class="screen-card-body">
+                            <h3>ATHENA</h3>
+                            <p>Consola web · 32 capturas organizadas por módulo funcional.</p>
+                            <span class="screen-link">Explorar las pantallas <span aria-hidden="true">→</span></span>
+                        </div>
+                    </a>
+                </div>
             </div>
         </section>
 
